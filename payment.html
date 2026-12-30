@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111"><title>Pembayaran — HadzzOfficial</title>
+<style>
+    :root{
+      --bg:#101010;--surface:#1b1b1b;--surface2:#242424;--line:#080808;
+      --text:#f4f4f4;--muted:#999;--silver:#c8c8c8;--soft:#777;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%,#ffffff13,transparent 38%),
+        radial-gradient(circle at 8% 55%,#ffffff08,transparent 25%),
+        linear-gradient(145deg,#090909,#191919 52%,#0d0d0d);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;
+      background-image:radial-gradient(#aaa .65px,transparent .65px);background-size:18px 18px;
+      mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(100% - 34px,1050px);margin:auto}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:22px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:-.04em;font-size:19px}
+    .brand-icon{
+      width:43px;height:43px;border:2px solid #050505;border-radius:14px;
+      display:grid;place-items:center;background:linear-gradient(145deg,#3b3b3b,#171717);
+      box-shadow:4px 4px 0 #050505,inset 0 1px 0 #ffffff20;
+    }
+    .brand-icon svg{width:21px}
+    .nav-tag{
+      color:#aaa;border:1px solid #ffffff20;background:#1b1b1b;border-radius:30px;
+      padding:9px 13px;font-size:10px;font-weight:850;letter-spacing:.13em;
+    }
+    .hero{
+      position:relative;margin-top:22px;padding:43px 35px 35px;
+      border:3px solid #050505;border-radius:31px;
+      background:linear-gradient(145deg,#292929,#191919 62%,#151515);
+      box-shadow:9px 10px 0 #050505,0 25px 70px #0008,inset 0 1px 0 #ffffff20;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";position:absolute;width:290px;height:290px;border-radius:50%;
+      border:1px solid #ffffff12;right:-100px;top:-130px;
+      box-shadow:0 0 0 25px #ffffff05,0 0 0 55px #ffffff04;
+      pointer-events:none;
+    }
+    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}
+    .online{display:flex;align-items:center;gap:8px;color:#bcbcbc;font-size:10px;font-weight:850;letter-spacing:.2em}
+    .online i{width:8px;height:8px;border-radius:50%;background:#ddd;box-shadow:0 0 12px #fff;display:inline-block}
+    .hero-label{font-size:10px;letter-spacing:.22em;font-weight:850;color:#777}
+    .hero-content{display:flex;align-items:center;gap:27px;position:relative;z-index:1}
+    .avatar{
+      flex:0 0 116px;width:116px;height:116px;border:3px solid #050505;border-radius:31px;
+      display:grid;place-items:center;background:linear-gradient(145deg,#ededed,#777);
+      box-shadow:6px 7px 0 #050505;color:#111;font-size:34px;font-weight:1000;letter-spacing:-.09em;
+      position:relative;overflow:hidden;
+    }
+    .avatar:after{content:"";position:absolute;inset:7px;border:1px solid #1115;border-radius:23px}
+    .intro{min-width:0}
+    .eyebrow{font-size:10px;color:#aaa;font-weight:850;letter-spacing:.3em;margin-bottom:9px}
+    h1{margin:0;font-size:clamp(34px,7vw,61px);line-height:.98;letter-spacing:-.075em;font-weight:1000}
+    h1 span{color:transparent;-webkit-text-stroke:1.3px #c9c9c9}
+    .intro p{margin:14px 0 0;color:#aaa;font-size:13px;line-height:1.75;max-width:520px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+    .btn{
+      min-height:45px;padding:0 18px;border:2px solid #050505;border-radius:13px;
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      font-size:11px;font-weight:950;letter-spacing:.08em;transition:.2s ease;
+      box-shadow:4px 5px 0 #050505;
+    }
+    .btn.primary{background:#eee;color:#111}
+    .btn.secondary{background:#242424;color:#eee;border-color:#050505}
+    .btn:hover,.social-card:hover{transform:translateY(-4px);filter:brightness(1.12)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:55px 2px 18px}
+    .section-kicker{font-size:9px;letter-spacing:.25em;color:#858585;font-weight:900;margin-bottom:7px}
+    h2{margin:0;font-size:clamp(22px,4vw,30px);letter-spacing:-.055em;font-weight:950}
+    .section-note{font-size:10px;color:#777;letter-spacing:.08em}
+    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .social-card{
+      min-height:112px;padding:19px;display:flex;align-items:center;gap:15px;
+      border:2px solid #050505;border-radius:20px;
+      background:linear-gradient(145deg,#272727,#1a1a1a);
+      box-shadow:5px 6px 0 #050505;transition:.22s ease;position:relative;overflow:hidden;
+    }
+    .social-card:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #ffffff0c;border-radius:50%;right:-42px;bottom:-58px;box-shadow:0 0 0 13px #ffffff05}
+    .social-icon{
+      width:51px;height:51px;flex:0 0 51px;border:2px solid #050505;border-radius:15px;
+      display:grid;place-items:center;background:linear-gradient(145deg,#3b3b3b,#171717);
+      box-shadow:3px 4px 0 #050505;
+    }
+    .social-icon svg{width:23px;height:23px;fill:none;stroke:#eee;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .social-copy{min-width:0;flex:1}
+    .social-copy strong{display:block;font-size:14px;font-weight:950;letter-spacing:-.02em}
+    .social-copy small{display:block;margin-top:5px;color:#888;font-size:10px;letter-spacing:.06em}
+    .arrow{font-size:19px;color:#888;margin-left:auto;position:relative;z-index:1}
+    .about{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:15px;
+    }
+    .panel{
+      border:2px solid #050505;border-radius:20px;padding:22px;
+      background:linear-gradient(145deg,#252525,#191919);box-shadow:5px 6px 0 #050505;
+    }
+    .panel h3{font-size:14px;margin:0 0 10px;font-weight:950;letter-spacing:-.02em}
+    .panel p{margin:0;color:#999;font-size:12px;line-height:1.85}
+    .info-list{display:grid;gap:11px}
+    .info-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;padding-bottom:9px;font-size:11px}
+    .info-row:last-child{border:0;padding:0}
+    .info-row span:first-child{color:#777}
+    .info-row span:last-child{font-weight:800;color:#ddd;text-align:right}
+    .quote{
+      margin-top:15px;text-align:center;padding:25px 20px;border:2px solid #050505;border-radius:20px;
+      background:linear-gradient(145deg,#2a2a2a,#181818);box-shadow:5px 6px 0 #050505;
+    }
+    .quote p{margin:0;color:#ddd;font-size:14px;font-weight:850;letter-spacing:.015em}
+    .quote small{display:block;margin-top:9px;color:#777;font-size:9px;letter-spacing:.2em;font-weight:850}
+    footer{padding:34px 0 28px;text-align:center;color:#666;font-size:9px;font-weight:800;letter-spacing:.16em}
+    footer b{color:#aaa}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+    @media(max-width:650px){
+      .wrap{width:min(100% - 26px,520px)}
+      .nav{padding:16px 0}.hero{padding:28px 21px 25px;margin-top:12px}
+      .hero-top{margin-bottom:27px}.hero-content{align-items:flex-start;gap:17px}
+      .avatar{width:82px;height:82px;flex-basis:82px;border-radius:23px;font-size:27px}
+      .avatar:after{inset:5px;border-radius:17px}
+      .intro p{font-size:11px;line-height:1.65}
+      .hero-label{font-size:8px}.hero-actions{margin-top:18px}
+      .btn{min-height:41px;padding:0 13px;font-size:9px}
+      .section-head{margin-top:45px}.social-grid{gap:11px}
+      .social-card{min-height:103px;padding:13px;gap:10px;border-radius:17px}
+      .social-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+      .social-copy strong{font-size:12px}.social-copy small{font-size:9px}
+      .about{grid-template-columns:1fr}
+    }
+    @media(max-width:390px){
+      .hero-content{display:block}.avatar{margin-bottom:22px}
+      .social-grid{grid-template-columns:1fr}
+      .social-card{min-height:88px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  
+    button{font:inherit;color:inherit;cursor:pointer}
+    button.social-card{text-align:left;width:100%}
+    .social-card[aria-pressed=true]{background:#eee;color:#111}
+    .social-card[aria-pressed=true] small{color:#444}
+    :focus-visible{outline:2px solid #fff;outline-offset:3px}
+    #detail{margin-top:22px;text-align:center}
+    .num{font-size:26px;font-weight:950;margin:10px 0 4px;overflow-wrap:anywhere}
+    #qr{width:min(100%,280px);background:#fff;border-radius:14px;padding:10px;margin:14px auto;display:block}
+    [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav">
+      <a class="brand" href="home.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#eee" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="18" r="2" fill="#eee"/></svg>
+        </span>
+        HADZZ<span style="color:#888">OFFICIAL</span>
+      </a><a class="nav-tag" href="home.html">← KEMBALI</a></nav>
+<main>
+<section class="hero">
+<div class="eyebrow">PAYMENT</div><h1>PEMBA<span>YARAN</span></h1>
+<div class="intro"><p>Pilih metode, kirim sesuai nominal, lalu konfirmasi lewat WhatsApp.</p></div>
+</section>
+<div class="section-head"><h2>PILIH METODE.</h2></div>
+<div class="social-grid"><button type="button" class="social-card" data-k="dana" aria-pressed="false"><span class="social-copy"><strong>DANA</strong><small>E-WALLET</small></span></button><button type="button" class="social-card" data-k="ovo" aria-pressed="false"><span class="social-copy"><strong>OVO</strong><small>E-WALLET</small></span></button><button type="button" class="social-card" data-k="gopay" aria-pressed="false"><span class="social-copy"><strong>GoPay</strong><small>E-WALLET</small></span></button><button type="button" class="social-card" data-k="qris" aria-pressed="false"><span class="social-copy"><strong>QRIS</strong><small>SCAN SEMUA BANK & E-WALLET</small></span></button></div>
+<div class="panel" id="detail" hidden aria-live="polite">
+<h3 id="name"></h3>
+<div id="wallet"><div class="num" id="num"></div><p id="owner"></p><br><button type="button" class="btn primary" id="copy">SALIN NOMOR</button></div>
+<div id="qris"><img id="qr" src="qris.png" alt="Kode QRIS HadzzOfficial"><p id="noqr" hidden>QRIS belum tersedia.</p></div>
+<br><a class="btn secondary" id="wa" target="_blank" rel="noopener">KONFIRMASI VIA WHATSAPP</a>
+</div>
+</main>
+<footer>© <b>HADZZOFFICIAL</b></footer>
+</div>
+<script>
+// GANTI dengan nomor dan nama akun milikmu
+const DATA = {
+  dana:  {name:'DANA',  number:'083876999143',  owner:'YADI'},
+  ovo:   {name:'OVO',   number:'083876999143',   owner:'NO NAME'},
+  gopay: {name:'GoPay', number:'085710222166', owner:'NO NAME'},
+  qris:  {name:'QRIS'}
+};
+const $ = id => document.getElementById(id);
+const cards = document.querySelectorAll('[data-k]');
+$('qr').onerror = () => { $('qr').hidden = true; $('noqr').hidden = false; };
+if ($('qr').complete && !$('qr').naturalWidth) $('qr').onerror();
+cards.forEach(c => c.onclick = () => {
+  const d = DATA[c.dataset.k], q = c.dataset.k === 'qris';
+  cards.forEach(x => x.setAttribute('aria-pressed', x === c));
+  $('detail').hidden = false;
+  $('name').textContent = d.name;
+  $('wallet').hidden = q; $('qris').hidden = !q;
+  $('num').textContent = d.number || '';
+  $('owner').textContent = d.owner ? 'a.n. ' + d.owner : '';
+  $('copy').textContent = 'SALIN NOMOR';
+  $('wa').href = 'https://wa.me/6285710222166?text=' + encodeURIComponent('Halo, saya sudah bayar lewat ' + d.name + '. Berikut bukti transfernya.');
+  $('detail').scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+$('copy').onclick = () => navigator.clipboard.writeText($('num').textContent)
+  .then(() => $('copy').textContent = 'TERSALIN')
+  .catch(() => $('copy').textContent = 'GAGAL, SALIN MANUAL');
+</script>
+</body>
+</html>
