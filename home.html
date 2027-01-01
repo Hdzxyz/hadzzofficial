@@ -151,6 +151,26 @@
       .social-card{min-height:88px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  
+    body:after{content:"";position:fixed;z-index:-1;width:420px;height:420px;border-radius:50%;left:var(--x,50%);top:var(--y,25%);transform:translate(-50%,-50%);background:radial-gradient(#ffffff17,transparent 65%);pointer-events:none;transition:left .25s,top .25s}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff12 50%,transparent 60%) 200% 0/250% 100%;animation:sweep 6s ease-in-out infinite;pointer-events:none}
+    .avatar{overflow:visible;animation:float 4s ease-in-out infinite}
+    .avatar:before{content:"";position:absolute;inset:-12px;border-radius:38px;padding:3px;background:conic-gradient(from var(--a),transparent,#fff,transparent 35%,transparent 50%,#fff,transparent 85%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:ring 3s linear infinite}
+    @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+    h1 span{background:linear-gradient(90deg,#777,#fff,#777) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 3s linear infinite}
+    .ticker{margin:32px 0 0;overflow:hidden;border:3px solid #050505;border-radius:15px;background:#eee;color:#111;box-shadow:5px 6px 0 #050505}
+    .ticker div{display:flex;width:max-content;padding:11px 0;font-size:12px;font-weight:950;letter-spacing:.16em;white-space:pre;animation:run 18s linear infinite}
+    .social-card:hover,.social-card:active{transform:perspective(500px) rotateX(6deg) translateY(-5px);border-color:#ddd}
+    .social-card:active{transform:scale(.96)}
+    .social-card:hover .social-icon,.social-card:active .social-icon{background:#eee;transform:rotate(-8deg) scale(1.08)}
+    .social-card:hover .social-icon svg,.social-card:active .social-icon svg{stroke:#111}
+    .social-icon{transition:.22s}
+    .social-card:last-child{grid-column:1/-1}
+    @keyframes sweep{60%,100%{background-position:-100% 0}}
+    @keyframes float{50%{translate:0 -7px}}
+    @keyframes ring{to{--a:360deg}}
+    @keyframes shine{to{background-position:-200% 0}}
+    @keyframes run{to{transform:translateX(-50%)}}
   </style>
 </head>
 <body>
@@ -181,10 +201,13 @@
               <a class="btn primary" href="#social">JELAJAHI SOSIAL MEDIA <span>↘</span></a>
               <a class="btn secondary" href="#about">TENTANG SAYA</a>
               <a class="btn secondary" href="payment.html">PAYMENT</a>
+              <a class="btn secondary" href="ai.html">CHAT AI</a>
             </div>
           </div>
         </div>
       </section>
+
+      <div class="ticker" aria-hidden="true"><div><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span></div></div>
 
       <section id="social" class="reveal">
         <div class="section-head">
@@ -213,7 +236,7 @@
             <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h8"/></svg></span>
             <span class="social-copy"><strong>Telegram Channel</strong><small>NEWS & UPDATES</small></span><span class="arrow">↗</span>
           </a>
-          <a class="social-card" href="https://t.me/roompublichadzz" target="_blank" rel="noopener" aria-label="Telegram Channel">
+          <a class="social-card" href="https://t.me/roompublichadzz" target="_blank" rel="noopener" aria-label="Telegram Group">
             <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h8"/></svg></span>
             <span class="social-copy"><strong>Telegram Group</strong><small>NEWS & UPDATES</small></span><span class="arrow">↗</span>
           </a>
@@ -239,7 +262,7 @@
             <div class="info-list">
               <div class="info-row"><span>Nama / Username</span><span>HadzzOfficial</span></div>
               <div class="info-row"><span>Website</span><span>Personal Space</span></div>
-              <div class="info-row"><span>Social platforms</span><span>5 Platforms</span></div>
+              <div class="info-row"><span>Social platforms</span><span>7 Links</span></div>
               <div class="info-row"><span>Status</span><span>● Online</span></div>
             </div>
           </div>
@@ -254,6 +277,11 @@
     <footer>© <span id="year"></span> <b>HADZZOFFICIAL</b> — ALL RIGHTS RESERVED.</footer>
   </div>
   <script>
+    if (location.protocol.startsWith('http')) history.replaceState(null, '', '/' + location.hash);
+    addEventListener('pointermove', e => {
+      document.body.style.setProperty('--x', e.clientX + 'px');
+      document.body.style.setProperty('--y', e.clientY + 'px');
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
