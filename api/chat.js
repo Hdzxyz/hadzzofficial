@@ -53,6 +53,6 @@ modul.ekspor = async (req, res) => {
     const reply = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
     res.status(200).json({ reply: reply || '(Tidak ada jawaban.)' });
   } tangkap (e) {
-    res.status(500).json({ error: 'Gagal menghubungi AI.' });
+    res.status(500).json({ error: 'Gagal: ' + e.message });
   }
 };
