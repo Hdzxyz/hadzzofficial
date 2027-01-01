@@ -4,190 +4,70 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111"><title>Bloody-Ai — HadzzOfficial</title>
 <style>
-    :root{
-      --bg:#101010;--surface:#1b1b1b;--surface2:#242424;--line:#080808;
-      --text:#f4f4f4;--muted:#999;--silver:#c8c8c8;--soft:#777;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;min-height:100vh;color:var(--text);
-      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 0%,#ffffff13,transparent 38%),
-        radial-gradient(circle at 8% 55%,#ffffff08,transparent 25%),
-        linear-gradient(145deg,#090909,#191919 52%,#0d0d0d);
-      overflow-x:hidden;
-    }
-    body:before{
-      content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;z-index:-1;
-      background-image:radial-gradient(#aaa .65px,transparent .65px);background-size:18px 18px;
-      mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent);
-    }
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(100% - 34px,1050px);margin:auto}
-    .nav{
-      display:flex;align-items:center;justify-content:space-between;gap:18px;
-      padding:22px 0;
-    }
-    .brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:-.04em;font-size:19px}
-    .brand-icon{
-      width:43px;height:43px;border:2px solid #050505;border-radius:14px;
-      display:grid;place-items:center;background:linear-gradient(145deg,#3b3b3b,#171717);
-      box-shadow:4px 4px 0 #050505,inset 0 1px 0 #ffffff20;
-    }
-    .brand-icon svg{width:21px}
-    .nav-tag{
-      color:#aaa;border:1px solid #ffffff20;background:#1b1b1b;border-radius:30px;
-      padding:9px 13px;font-size:10px;font-weight:850;letter-spacing:.13em;
-    }
-    .hero{
-      position:relative;margin-top:22px;padding:43px 35px 35px;
-      border:3px solid #050505;border-radius:31px;
-      background:linear-gradient(145deg,#292929,#191919 62%,#151515);
-      box-shadow:9px 10px 0 #050505,0 25px 70px #0008,inset 0 1px 0 #ffffff20;
-      overflow:hidden;
-    }
-    .hero:after{
-      content:"";position:absolute;width:290px;height:290px;border-radius:50%;
-      border:1px solid #ffffff12;right:-100px;top:-130px;
-      box-shadow:0 0 0 25px #ffffff05,0 0 0 55px #ffffff04;
-      pointer-events:none;
-    }
-    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}
-    .online{display:flex;align-items:center;gap:8px;color:#bcbcbc;font-size:10px;font-weight:850;letter-spacing:.2em}
-    .online i{width:8px;height:8px;border-radius:50%;background:#ddd;box-shadow:0 0 12px #fff;display:inline-block}
-    .hero-label{font-size:10px;letter-spacing:.22em;font-weight:850;color:#777}
-    .hero-content{display:flex;align-items:center;gap:27px;position:relative;z-index:1}
-    .avatar{
-      flex:0 0 116px;width:116px;height:116px;border:3px solid #050505;border-radius:31px;
-      display:grid;place-items:center;background:linear-gradient(145deg,#ededed,#777);
-      box-shadow:6px 7px 0 #050505;color:#111;font-size:34px;font-weight:1000;letter-spacing:-.09em;
-      position:relative;overflow:hidden;
-    }
-    .avatar:after{content:"";position:absolute;inset:7px;border:1px solid #1115;border-radius:23px}
-    .intro{min-width:0}
-    .eyebrow{font-size:10px;color:#aaa;font-weight:850;letter-spacing:.3em;margin-bottom:9px}
-    h1{margin:0;font-size:clamp(34px,7vw,61px);line-height:.98;letter-spacing:-.075em;font-weight:1000}
-    h1 span{color:transparent;-webkit-text-stroke:1.3px #c9c9c9}
-    .intro p{margin:14px 0 0;color:#aaa;font-size:13px;line-height:1.75;max-width:520px}
-    .hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
-    .btn{
-      min-height:45px;padding:0 18px;border:2px solid #050505;border-radius:13px;
-      display:inline-flex;align-items:center;justify-content:center;gap:9px;
-      font-size:11px;font-weight:950;letter-spacing:.08em;transition:.2s ease;
-      box-shadow:4px 5px 0 #050505;
-    }
-    .btn.primary{background:#eee;color:#111}
-    .btn.secondary{background:#242424;color:#eee;border-color:#050505}
-    .btn:hover,.social-card:hover{transform:translateY(-4px);filter:brightness(1.12)}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:55px 2px 18px}
-    .section-kicker{font-size:9px;letter-spacing:.25em;color:#858585;font-weight:900;margin-bottom:7px}
-    h2{margin:0;font-size:clamp(22px,4vw,30px);letter-spacing:-.055em;font-weight:950}
-    .section-note{font-size:10px;color:#777;letter-spacing:.08em}
-    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-    .social-card{
-      min-height:112px;padding:19px;display:flex;align-items:center;gap:15px;
-      border:2px solid #050505;border-radius:20px;
-      background:linear-gradient(145deg,#272727,#1a1a1a);
-      box-shadow:5px 6px 0 #050505;transition:.22s ease;position:relative;overflow:hidden;
-    }
-    .social-card:after{content:"";position:absolute;width:100px;height:100px;border:1px solid #ffffff0c;border-radius:50%;right:-42px;bottom:-58px;box-shadow:0 0 0 13px #ffffff05}
-    .social-icon{
-      width:51px;height:51px;flex:0 0 51px;border:2px solid #050505;border-radius:15px;
-      display:grid;place-items:center;background:linear-gradient(145deg,#3b3b3b,#171717);
-      box-shadow:3px 4px 0 #050505;
-    }
-    .social-icon svg{width:23px;height:23px;fill:none;stroke:#eee;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .social-copy{min-width:0;flex:1}
-    .social-copy strong{display:block;font-size:14px;font-weight:950;letter-spacing:-.02em}
-    .social-copy small{display:block;margin-top:5px;color:#888;font-size:10px;letter-spacing:.06em}
-    .arrow{font-size:19px;color:#888;margin-left:auto;position:relative;z-index:1}
-    .about{
-      display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:15px;
-    }
-    .panel{
-      border:2px solid #050505;border-radius:20px;padding:22px;
-      background:linear-gradient(145deg,#252525,#191919);box-shadow:5px 6px 0 #050505;
-    }
-    .panel h3{font-size:14px;margin:0 0 10px;font-weight:950;letter-spacing:-.02em}
-    .panel p{margin:0;color:#999;font-size:12px;line-height:1.85}
-    .info-list{display:grid;gap:11px}
-    .info-row{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;padding-bottom:9px;font-size:11px}
-    .info-row:last-child{border:0;padding:0}
-    .info-row span:first-child{color:#777}
-    .info-row span:last-child{font-weight:800;color:#ddd;text-align:right}
-    .quote{
-      margin-top:15px;text-align:center;padding:25px 20px;border:2px solid #050505;border-radius:20px;
-      background:linear-gradient(145deg,#2a2a2a,#181818);box-shadow:5px 6px 0 #050505;
-    }
-    .quote p{margin:0;color:#ddd;font-size:14px;font-weight:850;letter-spacing:.015em}
-    .quote small{display:block;margin-top:9px;color:#777;font-size:9px;letter-spacing:.2em;font-weight:850}
-    footer{padding:34px 0 28px;text-align:center;color:#666;font-size:9px;font-weight:800;letter-spacing:.16em}
-    footer b{color:#aaa}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.show{opacity:1;transform:none}
-    @media(max-width:650px){
-      .wrap{width:min(100% - 26px,520px)}
-      .nav{padding:16px 0}.hero{padding:28px 21px 25px;margin-top:12px}
-      .hero-top{margin-bottom:27px}.hero-content{align-items:flex-start;gap:17px}
-      .avatar{width:82px;height:82px;flex-basis:82px;border-radius:23px;font-size:27px}
-      .avatar:after{inset:5px;border-radius:17px}
-      .intro p{font-size:11px;line-height:1.65}
-      .hero-label{font-size:8px}.hero-actions{margin-top:18px}
-      .btn{min-height:41px;padding:0 13px;font-size:9px}
-      .section-head{margin-top:45px}.social-grid{gap:11px}
-      .social-card{min-height:103px;padding:13px;gap:10px;border-radius:17px}
-      .social-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px}
-      .social-copy strong{font-size:12px}.social-copy small{font-size:9px}
-      .about{grid-template-columns:1fr}
-    }
-    @media(max-width:390px){
-      .hero-content{display:block}.avatar{margin-bottom:22px}
-      .social-grid{grid-template-columns:1fr}
-      .social-card{min-height:88px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  
-    .wrap{display:flex;flex-direction:column;height:100dvh;max-width:760px}
-    button,textarea,input{font:inherit;color:inherit}
-    button{cursor:pointer}
-    #log{flex:1;overflow-y:auto;padding:8px 6px 12px 2px;display:flex;flex-direction:column;gap:14px}
-    .msg{padding:14px 16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;max-width:90%}
-    .me{align-self:flex-end;background:#eee;color:#111}
-    .msg img{max-width:100%;max-height:200px;border-radius:10px;display:block;margin-bottom:8px}
-    #chips{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;margin:6px 0}
-    .bar{display:flex;gap:9px;align-items:flex-end;padding:10px;margin-bottom:max(14px,env(safe-area-inset-bottom))}
-    textarea{flex:1;min-width:0;resize:none;background:#101010;border:2px solid #050505;border-radius:13px;padding:11px;font-size:16px;max-height:140px}
-    .bar .btn{padding:0 14px}
-    :focus-visible{outline:2px solid #fff;outline-offset:2px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(145deg,#090909,#191919 52%,#0d0d0d);color:#f4f4f4;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;height:100%;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff18}
+h1{font-size:19px;font-weight:950;letter-spacing:-.03em;white-space:nowrap}
+nav{display:flex;gap:8px}
+button,textarea,input{font:inherit;color:inherit}
+button,a,label{cursor:pointer;text-decoration:none}
+.tag,.icon,#send{border:2px solid #050505;border-radius:12px;background:#262626;color:#eee;box-shadow:3px 3px 0 #050505}
+.tag{font-size:12px;font-weight:700;padding:8px 12px;white-space:nowrap}
+#log{flex:1;min-height:0;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{align-self:flex-start;max-width:86%;padding:11px 14px;border:2px solid #050505;border-radius:4px 16px 16px 16px;background:#242424;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;border-radius:16px 4px 16px 16px;background:#eee;color:#111}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px}
+#chips:not(:empty){padding-bottom:8px}
+.bar{display:flex;align-items:flex-end;gap:9px;padding:10px 14px max(14px,env(safe-area-inset-bottom));border-top:1px solid #ffffff18}
+.icon,#send{height:46px;display:grid;place-items:center;flex:none;font-weight:800}
+.icon{width:46px;font-size:24px}
+#send{padding:0 16px;background:#eee;color:#111;font-size:13px}
+textarea{flex:1;min-width:0;height:46px;max-height:120px;resize:none;padding:11px 12px;font-size:16px;line-height:20px;background:#101010;border:2px solid #333;border-radius:12px}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+body{background:radial-gradient(#aaaaaa24 .65px,transparent .65px) 0 0/18px 18px,radial-gradient(ellipse at 50% 0,#ffffff18,transparent 45%),linear-gradient(145deg,#090909,#191919 52%,#0d0d0d)}
+.wrap{padding:12px 16px max(16px,env(safe-area-inset-bottom));gap:14px}
+header,.box{border:3px solid #050505;border-radius:22px;background:linear-gradient(145deg,#292929,#161616 70%);box-shadow:6px 7px 0 #050505,inset 0 1px 0 #ffffff20}
+header{padding:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;flex:none;display:grid;place-items:center;border:2px solid #050505;border-radius:13px;background:linear-gradient(145deg,#ededed,#777);color:#111;font-weight:950;box-shadow:3px 4px 0 #050505}
+h1{font-size:20px;letter-spacing:-.05em}
+h1 span{color:transparent;-webkit-text-stroke:1px #ccc}
+.brand small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;color:#999}
+.brand small i{width:7px;height:7px;border-radius:50%;background:#ddd;box-shadow:0 0 10px #fff}
+nav{flex-direction:column;gap:7px}
+.tag{font-size:11px;padding:6px 10px;text-align:center}
+.box{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.msg{background:linear-gradient(145deg,#303030,#202020);box-shadow:4px 4px 0 #050505;flex:none}
+.me{background:linear-gradient(145deg,#f4f4f4,#c4c4c4)}
+#quick{display:flex;flex-wrap:wrap;gap:9px;padding:0 14px 12px}
+#log:has(.me)+#quick{display:none}
+.bar{border:0;padding:12px;background:#111;border-top:3px solid #050505}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="nav">
-      <a class="brand" href="home.html">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#eee" stroke-width="2.2" stroke-linecap="round"/><circle cx="18" cy="18" r="2" fill="#eee"/></svg>
-        </span>
-        HADZZ<span style="color:#888">OFFICIAL</span>
-      </a><div><button type="button" class="nav-tag" id="new">CHAT BARU</button> <a class="nav-tag" href="home.html">← KEMBALI</a></div></nav>
-<h2>Bloody-Ai</h2>
+<header><div class="brand"><span class="logo">B.</span><div><h1>BLOODY<span>-AI</span></h1><small><i></i>Online</small></div></div><nav><button type="button" class="tag" id="new">Chat baru</button><a class="tag" href="home.html">Kembali</a></nav></header>
+<main class="box">
 <div id="log" aria-live="polite"></div>
+<div id="quick"><button type="button" class="tag" data-q="Buatkan caption Instagram yang menarik tentang ">Buat caption</button><button type="button" class="tag" data-q="Bantu saya memperbaiki kode ini: ">Bantu coding</button><button type="button" class="tag" data-q="Beri saya ide konten tentang ">Cari ide</button></div>
 <div id="chips"></div>
-<div class="panel bar">
-<label class="btn secondary" tabindex="0" id="add" aria-label="Upload foto atau file">+<input type="file" id="file" multiple hidden accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.html,.css,.py"></label>
+<div class="bar">
+<label class="icon" tabindex="0" id="add" aria-label="Upload foto atau file">+<input type="file" id="file" multiple hidden accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.html,.css,.py"></label>
 <textarea id="text" rows="1" placeholder="Tulis pesan..." aria-label="Pesan"></textarea>
-<button type="button" class="btn primary" id="send">KIRIM</button>
+<button type="button" id="send">Kirim</button>
 </div>
+</main>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 let history_ = [], files = [], busy = false;
-const hello = () => bubble('Halo, saya Bloody-Ai! Ada yang bisa dibantu? Kamu juga bisa kirim foto atau file.');
+const hello = () => bubble('Halo, saya Bloody-Ai! Ada yang bisa dibantu? Kamu juga bisa kirim file teks atau kode.');
 function bubble(text, me) {
   const d = document.createElement('div');
-  d.className = 'panel msg' + (me ? ' me' : '');
+  d.className = 'msg' + (me ? ' me' : '');
   d.textContent = text;
   $('log').append(d); $('log').scrollTop = $('log').scrollHeight;
   return d;
@@ -208,7 +88,7 @@ async function toBlock(f) {
 }
 function chips() {
   $('chips').replaceChildren(...files.map((f, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'nav-tag';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tag';
     b.textContent = f.name + ' ✕'; b.onclick = () => { files.splice(i, 1); chips(); };
     return b;
   }));
@@ -248,6 +128,7 @@ $('send').onclick = send;
 $('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } };
 $('new').onclick = () => { history_ = []; files = []; chips(); $('log').replaceChildren(); hello(); };
 hello();
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('text').value = b.dataset.q; $('text').focus(); });
 </script>
 </body>
 </html>
