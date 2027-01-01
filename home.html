@@ -171,6 +171,19 @@
     @keyframes ring{to{--a:360deg}}
     @keyframes shine{to{background-position:-200% 0}}
     @keyframes run{to{transform:translateX(-50%)}}
+  
+    .toon{margin-top:32px;perspective:900px}
+    .scene{position:relative;height:470px;border:3px solid #050505;border-radius:31px;background:radial-gradient(circle at 50% 35%,#4a4a4a,#191919 70%);box-shadow:9px 10px 0 #050505;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+    .scene img{position:absolute;left:50%;bottom:20px;height:420px;max-width:92%;object-fit:contain;translate:-50% 0;transform-origin:50% 100%;filter:drop-shadow(10px 12px 0 #0009);animation:joget 2.4s ease-in-out infinite}
+    .ring{position:absolute;width:280px;height:280px;left:calc(50% - 140px);top:50px;border:2px dashed #ffffff40;border-radius:50%;animation:putar 14s linear infinite}
+    .floor{position:absolute;bottom:10px;left:25%;width:50%;height:18px;border-radius:50%;background:#000a;filter:blur(6px)}
+    .scene b{position:absolute;bottom:90px;left:14%;font-size:30px;opacity:0;transform:translateZ(60px);animation:nada 3.6s ease-out infinite}
+    .scene b:nth-of-type(2){left:80%;animation-delay:.9s}
+    .scene b:nth-of-type(3){left:22%;animation-delay:1.8s}
+    .scene b:nth-of-type(4){left:72%;animation-delay:2.7s}
+    @keyframes joget{0%,100%{transform:translateZ(90px) rotate(-2.5deg) rotateY(-14deg)}25%{transform:translateZ(90px) translateY(-9px) scale(1.01)}50%{transform:translateZ(90px) rotate(2.5deg) rotateY(14deg)}75%{transform:translateZ(90px) translateY(-9px) scale(1.01)}}
+    @keyframes nada{15%{opacity:1}100%{opacity:0;translate:20px -280px;rotate:25deg}}
+    @keyframes putar{to{rotate:360deg}}
   </style>
 </head>
 <body>
@@ -206,6 +219,15 @@
           </div>
         </div>
       </section>
+
+      <div class="toon reveal" id="toon">
+        <div class="scene">
+          <div class="ring"></div>
+          <b>♪</b><b>♫</b><b>♬</b><b>♪</b>
+          <img src="kartun.webp" alt="Karakter kartun memegang gitar">
+          <div class="floor"></div>
+        </div>
+      </div>
 
       <div class="ticker" aria-hidden="true"><div><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span><span>STAY ORIGINAL ✦ KEEP CREATING ✦ BE YOURSELF ✦ </span></div></div>
 
@@ -278,7 +300,10 @@
   </div>
   <script>
     if (location.protocol.startsWith('http')) history.replaceState(null, '', '/' + location.hash);
+    const scene = document.querySelector('.scene');
     addEventListener('pointermove', e => {
+      scene.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 20 + 'deg');
+      scene.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 12 + 'deg');
       document.body.style.setProperty('--x', e.clientX + 'px');
       document.body.style.setProperty('--y', e.clientY + 'px');
     });
