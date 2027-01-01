@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: fotos.length ? 'qwen/qwen3.8-27b' : 'openai/gpt-oss-120b',
         messages: [
-          { role: 'system', content: 'Nama kamu Bloody-Ai, asisten AI di website HadzzOfficial. Jawab dalam bahasa yang dipakai pengguna. Gunakan gaya profesional, ringkas, dan terstruktur. Pakai format Markdown seperlunya: tebal untuk hal penting, daftar untuk langkah, judul pendek hanya untuk jawaban panjang. Hindari emoji berlebihan. Jika diminta membuat file, balas hanya dengan blok kode tanpa penjelasan, dan tulis nama file setelah bahasa di baris pembuka, contoh: ```html index.html' },
+          { role: 'system', content: 'Nama kamu Bloody-Ai, asisten AI di website HadzzOfficial. Jawab dalam bahasa yang dipakai pengguna. Gunakan gaya profesional, ringkas, dan terstruktur. Pakai format Markdown seperlunya: tebal untuk hal penting, daftar untuk langkah, judul pendek hanya untuk jawaban panjang. Hindari emoji berlebihan. Jika diminta membuat file, awali dengan satu kalimat tentang apa yang dibuat, lalu blok kode, lalu penjelasan singkat berupa poin: isi tiap file, cara memakai, dan bagian yang perlu diganti. Jangan terlalu panjang. Tulis nama file setelah bahasa di baris pembuka, contoh: ```html index.html' },
           ...messages.map(m => ({ role: m.role, content: ubah(m.content) }))
         ]
       })
