@@ -226,7 +226,7 @@ async function send() {
     const next = [...history_, { role: 'user', content }];
     const body = JSON.stringify({ messages: next });
     if (body.length > 4e6) throw new Error('Lampiran terlalu besar. Kurangi file atau tekan Chat Baru.');
-    let pass = sessionStorage.getItem('pass') || prompt('Masukkan kata sandi chat:');
+    let pass = 'publik';
     if (!pass) return;
     const me = bubble([text, ...files.map(f => '📎 ' + f.name)].filter(Boolean).join('\n'), true);
     wait = bubble('Sedang mengetik...');
