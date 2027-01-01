@@ -45,6 +45,19 @@ nav{flex-direction:column;gap:7px}
 #quick{display:flex;flex-wrap:wrap;gap:9px;padding:0 14px 12px}
 #log:has(.me)+#quick{display:none}
 .bar{border:0;padding:12px;background:#111;border-top:3px solid #050505}
+.file{display:block;margin:8px 0;white-space:normal}
+.md{white-space:normal}
+.md p,.md ul,.md ol,.md pre,.md table,.md blockquote{margin:0 0 10px}
+.md>div:last-child>:last-child{margin-bottom:0}
+.md h1,.md h2,.md h3{font-size:16px;margin:12px 0 8px;-webkit-text-stroke:0}
+.md ul,.md ol{padding-left:20px}
+.md li{margin-bottom:4px}
+.md code{background:#0c0c0c;color:#eee;padding:2px 5px;border-radius:5px;font-size:13px}
+.md pre{background:#0c0c0c;padding:10px;border-radius:10px;overflow-x:auto}
+.md pre code{padding:0}
+.md table{display:block;overflow-x:auto;border-collapse:collapse;font-size:13px}
+.md td,.md th{border:1px solid #ffffff30;padding:5px 8px}
+.md a{color:#fff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -61,10 +74,12 @@ nav{flex-direction:column;gap:7px}
 </div>
 </main>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.6/purify.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let history_ = [], files = [], busy = false;
-const hello = () => bubble('Halo, saya Bloody-Ai! Ada yang bisa dibantu? Kamu juga bisa kirim file teks atau kode.');
+const hello = () => bubble('Halo, saya Bloody-Ai! Ada yang bisa dibantu? Kamu juga bisa kirim foto, file teks, atau kode.');
 function bubble(text, me) {
   const d = document.createElement('div');
   d.className = 'msg' + (me ? ' me' : '');
@@ -95,6 +110,32 @@ function chips() {
 }
 $('file').onchange = e => { files.push(...e.target.files); e.target.value = ''; chips(); };
 $('add').onkeydown = e => { if (e.key === 'Enter') $('file').click(); };
+// Format Markdown jadi teks rapi. Blok kode yang punya nama file jadi tombol unduh.
+function teks(box, t) {
+  if (!t.trim()) return;
+  const d = document.createElement('div');
+  if (window.marked && window.DOMPurify) {
+    d.innerHTML = DOMPurify.sanitize(marked.parse(t, { breaks: true }), { FORBID_TAGS: ['img', 'style', 'form', 'input'] });
+    d.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  } else { d.textContent = t; d.style.whiteSpace = 'pre-wrap'; }
+  box.append(d);
+}
+function render(box, reply) {
+  const re = /```[\w+-]*[ \t]+([^\n`]+\.\w+)[ \t]*\n([\s\S]*?)```/g;
+  let last = 0, m;
+  box.textContent = ''; box.classList.add('md');
+  while ((m = re.exec(reply))) {
+    teks(box, reply.slice(last, m.index));
+    const a = document.createElement('a');
+    a.download = m[1].trim().replace(/[\\/:*?"<>|]/g, '_');
+    a.href = URL.createObjectURL(new Blob([m[2]], { type: 'text/plain' }));
+    a.className = 'tag file';
+    a.textContent = '⬇ ' + a.download;
+    box.append(a);
+    last = re.lastIndex;
+  }
+  teks(box, reply.slice(last));
+}
 async function send() {
   const text = $('text').value.trim();
   if (busy || (!text && !files.length)) return;
@@ -115,7 +156,7 @@ async function send() {
     if (res.status === 401) sessionStorage.removeItem('pass');
     if (!res.ok) { me.remove(); throw new Error(data.error || 'Server error ' + res.status); }
     sessionStorage.setItem('pass', pass);
-    wait.textContent = data.reply;
+    render(wait, data.reply);
     history_ = [...next, { role: 'assistant', content: data.reply }];
     $('text').value = ''; files = []; chips();
   } catch (e) {
